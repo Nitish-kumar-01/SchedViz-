@@ -1,0 +1,12 @@
+# Compiled binaries and build artifacts
+scheduler
+scheduler.exe
+test_runner
+build/
+*.o
+*.out
+
+# OS and editor metadata
+.DS_Store
+.vscode/
+.idea/
