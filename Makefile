@@ -10,7 +10,7 @@ LIB_OBJS := $(patsubst %.cpp,$(BUILD_DIR)/%.o,$(LIB_SRCS))
 MAIN_OBJ := $(BUILD_DIR)/main.o
 TEST_OBJ := $(BUILD_DIR)/test_scheduler.o
 
-.PHONY: all run test clean
+.PHONY: all run test test-web clean
 
 all: $(TARGET)
 
@@ -34,6 +34,9 @@ run: $(TARGET)
 
 test: $(TEST_TARGET)
 	./$(TEST_TARGET)
+
+test-web:
+	node tests/test_web.mjs
 
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET)

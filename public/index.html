@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SchedViz — CPU Scheduling Analyzer &amp; Multi-Core Optimizer</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div>
+                <h1>SchedViz</h1>
+                <p class="subtitle">CPU Scheduling Analyzer &amp; Bitmask-DP Multi-Core Optimizer</p>
+            </div>
+            <div class="badges">
+                <span class="badge">FCFS</span>
+                <span class="badge">SJF / SRTF</span>
+                <span class="badge">Round Robin</span>
+                <span class="badge">Priority + Aging</span>
+                <span class="badge">DP Optimizer</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container layout">
+        <section class="panel controls-panel">
+            <div class="panel-header">
+                <h2>Process Queue</h2>
+                <div class="preset-group">
+                    <label for="preset-select" class="sr-only">Load preset</label>
+                    <select id="preset-select" title="Load a sample workload">
+                        <option value="standard">Preset: Standard Mix</option>
+                        <option value="aging">Preset: Aging Demo</option>
+                        <option value="idle">Preset: Idle Gaps &amp; Ties</option>
+                        <option value="multicore">Preset: Multi-Core Pack</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table class="input-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Priority <small>(0 = high)</small></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="process-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="actions-row">
+                <button id="add-process-btn" class="btn btn-primary" type="button">+ Add Process</button>
+                <button id="reset-btn" class="btn btn-ghost" type="button">Reset Preset</button>
+            </div>
+            <p id="input-error" class="error-banner" hidden></p>
+        </section>
+
+        <section class="panel results-panel">
+            <div class="tabs" role="tablist" aria-label="Simulation modes">
+                <button class="tab active" data-mode="fcfs" type="button">FCFS</button>
+                <button class="tab" data-mode="sjf" type="button">SJF</button>
+                <button class="tab" data-mode="srtf" type="button">SRTF</button>
+                <button class="tab" data-mode="rr" type="button">Round Robin</button>
+                <button class="tab" data-mode="priority" type="button">Priority + Aging</button>
+                <button class="tab" data-mode="compare" type="button">Compare All</button>
+                <button class="tab" data-mode="optimizer" type="button">DP Optimizer</button>
+            </div>
+
+            <div id="mode-params" class="mode-params" hidden></div>
+            <div id="output-area"></div>
+        </section>
+    </main>
+
+    <footer class="container footer">
+        <span>C++17 CLI &amp; Web Visualizer · Aging Interval = 5 · DP Limit = 20 eligible processes</span>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
